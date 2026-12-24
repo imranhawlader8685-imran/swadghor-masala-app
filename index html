@@ -1,4 +1,15 @@
 
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("স্বাদঘর অ্যাপ প্রস্তুত"))
+      .catch((error) => console.log("সমস্যা:", error));
+  });
+}
+</script>
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
