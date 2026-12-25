@@ -23,6 +23,206 @@ footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b35">
+<title>স্বাদঘর মসলা হাউজ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fffdf5;color:#24352b}
+header{background:#174b35;color:white;text-align:center;padding:22px}
+nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;top:0;box-shadow:0 2px 8px #ddd}
+nav a{color:#174b35;text-decoration:none;font-weight:bold;font-size:13px}
+main{padding:14px;max-width:700px;margin:auto}
+.card{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #ddd}
+h2{color:#174b35}
+input,select{padding:12px;width:100%;margin:7px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#174b35;color:white;border:0;padding:12px 16px;border-radius:8px;margin:4px;cursor:pointer}
+.danger{background:#b3261e}
+.hidden{display:none}
+.product{border:1px solid #ddd;padding:12px;border-radius:9px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>স্বাদঘর মসলা হাউজ</h1>
+<p>বিশুদ্ধ মসলায়, রসনার তৃপ্তি।</p>
+</header>
+<nav>
+<a href="#home">হোম</a>
+<a href="#products">পণ্য</a>
+<a href="#calculator">ক্যালকুলেটর</a>
+<a href="#admin">অ্যাডমিন</a>
+</nav>
+<main>
+<section id="home" class="card">
+<h2>স্বাগতম!</h2>
+<p>স্বাদঘর মসলা হাউজ ব্যবসা পরিচালনা অ্যাপ।</p>
+<h3 id="totalProducts">মোট পণ্য: ০</h3>
+</section>
+
+<section id="products" class="card">
+<h2>পণ্যের তালিকা</h2>
+<div id="productList">কোনো পণ্য যোগ করা হয়নি।</div>
+</section>
+
+<section id="calculator" class="card">
+<h2>মসলা ক্যালকুলেটর</h2>
+<label>প্রতি কেজির দাম (টাকা)</label>
+<input id="price" type="number" placeholder="যেমন 650">
+<label>ওজন (গ্রাম)</label>
+<input id="grams" type="number" placeholder="যেমন 100">
+<button onclick="calculate()">দাম হিসাব করুন</button>
+<h3 id="result">মোট দাম: ৳০.০০</h3>
+</section>
+
+<section id="admin" class="card">
+<h2>অ্যাডমিন প্যানেল</h2>
+<div id="loginBox">
+<p>অ্যাডমিন পাসওয়ার্ড দিন</p>
+<input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="৪ সংখ্যার পাসওয়ার্ড">
+<button onclick="login()">লগইন</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="adminPanel" class="hidden">
+<h3>নতুন পণ্য যোগ করুন</h3>
+<input id="pName" placeholder="পণ্যের নাম">
+<input id="pCategory" placeholder="পণ্যের বিভাগ">
+<input id="pBuy" type="number" placeholder="ক্রয়মূল্য প্রতি কেজি">
+<input id="pSell" type="number" placeholder="বিক্রয়মূল্য প্রতি কেজি">
+<input id="pStock" type="number" placeholder="স্টক (কেজি)">
+<button onclick="addProduct()">পণ্য যোগ করুন</button>
+
+<hr>
+<h3>পাসওয়ার্ড পরিবর্তন</h3>
+<input id="newPassword" type="password" inputmode="numeric" maxlength="4" placeholder="নতুন ৪ সংখ্যার পাসওয়ার্ড">
+<button onclick="changePassword()">পাসওয়ার্ড পরিবর্তন</button>
+<p id="adminMessage"></p>
+<button class="danger" onclick="logout()">লগআউট</button>
+</div>
+</section>
+</main>
+<footer>© স্বাদঘর মসলা হাউজ</footer>
+
+<script>
+let adminPassword=localStorage.getItem("adminPassword")||"5566";
+let products=JSON.parse(localStorage.getItem("swadProducts")||"[]");
+let loggedIn=false;
+
+function save(){
+localStorage.setItem("swadProducts",JSON.stringify(products));
+showProducts();
+}
+
+function login(){
+const p=document.getElementById("password").value;
+if(p===adminPassword){
+loggedIn=true;
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("adminPanel").classList.remove("hidden");
+}else{
+document.getElementById("loginMessage").textContent="ভুল পাসওয়ার্ড!";
+}
+}
+
+function logout(){
+loggedIn=false;
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("adminPanel").classList.add("hidden");
+document.getElementById("password").value="";
+}
+
+function changePassword(){
+if(!loggedIn)return;
+const p=document.getElementById("newPassword").value;
+if(!/^\d{4}$/.test(p)){
+document.getElementById("adminMessage").textContent="৪ সংখ্যার পাসওয়ার্ড দিন।";
+return;
+}
+adminPassword=p;
+localStorage.setItem("adminPassword",p);
+document.getElementById("newPassword").value="";
+document.getElementById("adminMessage").textContent="পাসওয়ার্ড পরিবর্তন হয়েছে।";
+}
+
+function addProduct(){
+if(!loggedIn)return;
+const name=document.getElementById("pName").value.trim();
+const category=document.getElementById("pCategory").value.trim();
+const buy=Number(document.getElementById("pBuy").value);
+const sell=Number(document.getElementById("pSell").value);
+const stock=Number(document.getElementById("pStock").value);
+
+if(!name||!category||buy<=0||sell<=0||stock<0){
+alert("সব তথ্য সঠিকভাবে পূরণ করুন।");
+return;
+}
+products.push({id:Date.now(),name,category,buy,sell,stock});
+save();
+["pName","pCategory","pBuy","pSell","pStock"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("adminMessage").textContent="পণ্য যোগ হয়েছে।";
+}
+
+function deleteProduct(id){
+if(!loggedIn)return;
+if(confirm("পণ্যটি মুছে ফেলবেন?")){
+products=products.filter(p=>p.id!==id);
+save();
+}
+}
+
+function showProducts(){
+const box=document.getElementById("productList");
+document.getElementById("totalProducts").textContent="মোট পণ্য: "+products.length;
+if(!products.length){
+box.textContent="কোনো পণ্য যোগ করা হয়নি।";
+return;
+}
+box.innerHTML="";
+products.forEach(p=>{
+const div=document.createElement("div");
+div.className="product";
+const title=document.createElement("b");
+title.textContent=p.name+" ("+p.category+")";
+const info=document.createElement("p");
+info.textContent="ক্রয়: ৳"+p.buy+" | বিক্রয়: ৳"+p.sell+" | স্টক: "+p.stock+" কেজি";
+div.append(title,info);
+if(loggedIn){
+const btn=document.createElement("button");
+btn.className="danger";
+btn.textContent="মুছুন";
+btn.onclick=()=>deleteProduct(p.id);
+div.append(btn);
+}
+box.append(div);
+});
+}
+
+function calculate(){
+const p=Number(document.getElementById("price").value);
+const g=Number(document.getElementById("grams").value);
+if(p<=0||g<=0){
+alert("সঠিক দাম ও ওজন লিখুন।");
+return;
+}
+document.getElementById("result").textContent="মোট দাম: ৳"+(p*g/1000).toFixed(2);
+}
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("./sw.js");
+}
+showProducts();
+</script>
+</body>
+</html>
+
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
