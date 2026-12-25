@@ -1,15 +1,4 @@
 
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("স্বাদঘর অ্যাপ প্রস্তুত"))
-      .catch((error) => console.log("সমস্যা:", error));
-  });
-}
-</script>
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -33,6 +22,17 @@ input{padding:12px;width:100%;margin:8px 0;border:1px solid #ccc;border-radius:8
 footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("স্বাদঘর অ্যাপ প্রস্তুত"))
+      .catch((error) => console.log("সমস্যা:", error));
+  });
+}
+</script>
+
 <body>
 <header>
 <h1>স্বাদঘর মসলা হাউজ</h1>
